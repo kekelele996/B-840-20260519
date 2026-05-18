@@ -128,6 +128,15 @@ function completeSession() {
     document.getElementById('studyArea').classList.add('hidden');
     document.getElementById('studyComplete').classList.remove('hidden');
     document.getElementById('correctCount').textContent = correctCount;
+    document.getElementById('totalCount').textContent = studyWords.length;
+
+    const accuracy = studyWords.length > 0 ? Math.round((correctCount / studyWords.length) * 100) : 0;
+    document.getElementById('accuracyRate').textContent = accuracy + '%';
+
+    apiRequest('/study', {
+        method: 'POST',
+        body: JSON.stringify({ correct_count: correctCount, total_count: studyWords.length }),
+    }).catch(err => console.error('Failed to save study record:', err));
 
     if (correctCount === studyWords.length) {
         showMessage('studyMessage', 'Perfect session! All words mastered!', 'success');

@@ -10,6 +10,15 @@ CREATE TABLE IF NOT EXISTS words (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS study_records (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    study_date DATE NOT NULL,
+    correct_count INT NOT NULL DEFAULT 0,
+    total_count INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_study_date (study_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 INSERT INTO words (word, definition, example) VALUES
 ('abandon', 'to leave without intending to return', 'The hikers had to abandon their plans due to bad weather.'),
 ('benevolent', 'well meaning and kindly', 'The benevolent donor contributed millions to charity.'),
