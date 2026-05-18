@@ -124,10 +124,26 @@ async function markWord(correct) {
     displayCurrentCard();
 }
 
-function completeSession() {
+async function completeSession() {
+    const accuracy = studyWords.length > 0 ? Math.round((correctCount / studyWords.length) * 100) : 0;
+
+    try {
+        await apiRequest('/study', {
+            method: 'POST',
+            body: JSON.stringify({
+                words_studied: studyWords.length,
+                words_correct: correctCount
+            }),
+        });
+    } catch (error) {
+        console.error('Failed to save study record:', error);
+    }
+
     document.getElementById('studyArea').classList.add('hidden');
     document.getElementById('studyComplete').classList.remove('hidden');
     document.getElementById('correctCount').textContent = correctCount;
+    document.getElementById('totalStudied').textContent = studyWords.length;
+    document.getElementById('accuracyPercent').textContent = `${accuracy}%`;
 
     if (correctCount === studyWords.length) {
         showMessage('studyMessage', 'Perfect session! All words mastered!', 'success');

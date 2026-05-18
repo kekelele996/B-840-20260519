@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('remainingWords').textContent = progress.remaining;
         document.getElementById('progressPercent').textContent = `${progress.progress_percentage}%`;
         document.getElementById('progressFill').style.width = `${progress.progress_percentage}%`;
+        document.getElementById('streakDays').textContent = progress.streak;
+        document.getElementById('totalStudied').textContent = progress.total_studied;
+        document.getElementById('overallAccuracy').textContent = `${progress.overall_accuracy}%`;
 
         updateAchievements(progress);
     } catch (error) {
@@ -20,6 +23,7 @@ function updateAchievements(progress) {
         { id: 'tenWords', condition: progress.total >= 10 },
         { id: 'halfMastered', condition: progress.total > 0 && progress.progress_percentage >= 50 },
         { id: 'allMastered', condition: progress.total > 0 && progress.progress_percentage === 100 },
+        { id: 'streakAchievement', condition: progress.streak >= 7 },
     ];
 
     achievements.forEach(achievement => {
