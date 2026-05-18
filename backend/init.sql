@@ -21,3 +21,13 @@ INSERT INTO words (word, definition, example) VALUES
 ('hierarchy', 'a system in which people are ranked', 'The corporate hierarchy was clearly defined.'),
 ('integral', 'necessary to make a whole complete', 'Teamwork is integral to our success.'),
 ('juxtapose', 'to place close together for contrasting effect', 'The artist juxtaposed light and dark colors.');
+
+CREATE TABLE IF NOT EXISTS study_records (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    study_date DATE NOT NULL,
+    words_studied INT DEFAULT 0,
+    words_correct INT DEFAULT 0,
+    accuracy DECIMAL(5, 2) DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_study_date (study_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -419,6 +419,16 @@ body {
     margin: 1.5rem 0;
 }
 
+.accuracy-text {
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.accuracy-text strong {
+    color: #4f46e5;
+    font-size: 1.5rem;
+}
+
 /* Progress Page Styles */
 .stats-grid {
     display: grid;
@@ -445,6 +455,15 @@ body {
 .stat-label {
     color: #64748b;
     font-weight: 500;
+}
+
+.streak-card {
+    background: linear-gradient(145deg, #fef3c7, #fde68a);
+    border-color: #f59e0b;
+}
+
+.streak-card .stat-number {
+    color: #d97706;
 }
 
 .progress-section {
