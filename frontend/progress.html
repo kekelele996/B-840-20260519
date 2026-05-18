@@ -32,6 +32,18 @@
                     <div class="stat-number" id="remainingWords">0</div>
                     <div class="stat-label">To Learn</div>
                 </div>
+                <div class="stat-card streak-card">
+                    <div class="stat-number streak-number"><span id="streakDays">0</span><span class="streak-unit">days</span></div>
+                    <div class="stat-label">Current Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="longestStreak">0</div>
+                    <div class="stat-label">Longest Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalSessions">0</div>
+                    <div class="stat-label">Total Sessions</div>
+                </div>
             </div>
 
             <div class="progress-section">
@@ -41,6 +53,16 @@
                 </div>
                 <div class="progress-bar">
                     <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="accuracy-section">
+                <div class="progress-header">
+                    <span>Overall Accuracy</span>
+                    <span id="accuracyPercent">0%</span>
+                </div>
+                <div class="accuracy-bar">
+                    <div id="accuracyFill" class="accuracy-fill" style="width: 0%"></div>
                 </div>
             </div>
         </section>
@@ -77,6 +99,30 @@
                     <div class="achievement-info">
                         <div class="achievement-title">Vocabulary Master</div>
                         <div class="achievement-desc">Master all words</div>
+                    </div>
+                    <div class="achievement-status locked">Locked</div>
+                </div>
+                <div class="achievement" id="streak3">
+                    <div class="achievement-icon">&#x1F525;</div>
+                    <div class="achievement-info">
+                        <div class="achievement-title">On Fire</div>
+                        <div class="achievement-desc">Study 3 days in a row</div>
+                    </div>
+                    <div class="achievement-status locked">Locked</div>
+                </div>
+                <div class="achievement" id="streak7">
+                    <div class="achievement-icon">&#x2B50;</div>
+                    <div class="achievement-info">
+                        <div class="achievement-title">Unstoppable</div>
+                        <div class="achievement-desc">Study 7 days in a row</div>
+                    </div>
+                    <div class="achievement-status locked">Locked</div>
+                </div>
+                <div class="achievement" id="streak30">
+                    <div class="achievement-icon">&#x1F3C6;</div>
+                    <div class="achievement-info">
+                        <div class="achievement-title">Legendary</div>
+                        <div class="achievement-desc">Study 30 days in a row</div>
                     </div>
                     <div class="achievement-status locked">Locked</div>
                 </div>

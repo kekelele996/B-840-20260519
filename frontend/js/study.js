@@ -128,10 +128,35 @@ function completeSession() {
     document.getElementById('studyArea').classList.add('hidden');
     document.getElementById('studyComplete').classList.remove('hidden');
     document.getElementById('correctCount').textContent = correctCount;
+    document.getElementById('totalCount').textContent = studyWords.length;
+
+    const accuracy = studyWords.length > 0 ? Math.round((correctCount / studyWords.length) * 100) : 0;
+    document.getElementById('accuracyPercent').textContent = accuracy;
+
+    recordSession(accuracy);
 
     if (correctCount === studyWords.length) {
         showMessage('studyMessage', 'Perfect session! All words mastered!', 'success');
     } else if (correctCount >= studyWords.length / 2) {
         showMessage('studyMessage', `Good job! ${correctCount}/${studyWords.length} words mastered.`, 'success');
+    }
+}
+
+async function recordSession(accuracy) {
+    try {
+        const result = await apiRequest('/study', {
+            method: 'POST',
+            body: JSON.stringify({
+                total_words: studyWords.length,
+                correct_count: correctCount
+            }),
+        });
+
+        if (result && result.streak > 0) {
+            document.getElementById('streakDisplay').classList.remove('hidden');
+            document.getElementById('streakCount').textContent = result.streak;
+        }
+    } catch (error) {
+        console.error('Failed to record session:', error);
     }
 }
